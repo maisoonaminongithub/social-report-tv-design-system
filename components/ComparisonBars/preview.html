@@ -1,0 +1,23 @@
+<!-- @dsCard group="Data" height=250 -->
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>ComparisonBars</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
+<style>
+body{margin:0;font-family:var(--font-sans,"Inter",system-ui,sans-serif);font-feature-settings:"ss01";background:var(--canvas,#fff);color:var(--ink,#272D2D)}
+.wrap{padding:var(--space-xl,24px)}
+.tnum{font-feature-settings:"ss01","tnum"}
+.cb{max-width:340px}
+.row{display:grid;grid-template-columns:78px 1fr;align-items:center;gap:12px;margin:0 0 12px}
+.lab{font-size:13px;font-weight:400;color:var(--ink-secondary,#65646A)}
+.bar{height:22px;border-radius:var(--radius-xs,4px);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;box-sizing:border-box;font-size:12px;font-weight:400}
+.ax{border-top:1px solid var(--hairline,#B8C5D6);margin:4px 0 8px 90px}
+.src{margin:0;font-size:11px;color:var(--ink-secondary,#65646A)}
+</style></head><body>
+<div class="wrap"><div class="cb">
+<div class="row"><span class="lab">Revenue</span><div class="bar tnum" style="width:70%;background:var(--wash-mauve,#A39BA8);color:#272D2D">+20%</div></div>
+<div class="row"><span class="lab">Costs</span><div class="bar tnum" style="width:100%;background:var(--primary,#23CE6B);color:var(--on-primary,#272D2D)">+31%</div></div>
+<div class="row"><span class="lab">Prices</span><div class="bar tnum" style="width:42%;background:var(--wash-blue,#B8C5D6);color:#272D2D">+12%</div></div>
+<div class="ax"></div>
+<p class="src tnum">SOURCE · Illustrative figures, 2021–2025</p>
+</div></div>
+</body></html>
