@@ -5,131 +5,161 @@
 <p align="center"><b>Independent reporting on modern business, local markets, and the real numbers behind the hustle.</b><br>
 Stories. Data. Strategic teardowns.</p>
 
----
-
 # The Social Report TV — Design System
 
-This repo is the single source of truth for how The Social Report TV looks: on YouTube, in on-screen graphics, on Instagram, on the website and in any document that carries the name. If something is built for the channel, it takes its colours, type, spacing and components from here.
+The brand rules for **The Social Report TV**, an independent business and
+local-markets journalism channel. Use this repo as the single source of
+truth for anything carrying the name: YouTube graphics and thumbnails,
+Instagram posts, the website, documents and pitch decks.
 
-**The look in one line:** a calm charcoal ground, a muted mauve-to-ice-blue neutral range, thin type with tight tracking, and one accent, **Signal Green**, kept for the thing the viewer should look at.
+The full spec lives in **[`design-system.md`](design-system.md)**. This
+page is the quick reference.
 
-## What's inside
+## What's in this repo
 
-```
-├── README.md              ← you are here
-├── docs/
-│   └── brand-book.md      ← full guidelines: voice, colour, type, layout, motion, logo, accessibility
-├── tokens.json            ← every token, with a usage note (source of truth)
-├── tokens.css             ← the same tokens as CSS variables + type classes, ready to import
-├── assets/
-│   └── logo/              ← official logo files (square + cropped wordmark)
-└── components/
-    ├── LowerThird/        ← name + role bar for people on screen
-    ├── ChapterCard/       ← full-frame card that opens each act
-    ├── DataCallout/       ← the one big number, with context and source
-    ├── ComparisonBars/    ← 2–3 bar comparison chart
-    ├── EditorialLabel/    ← WHAT WE KNOW / THINK / DON'T KNOW
-    ├── SourceLine/        ← attribution under every figure
-    ├── Button/            ← web pill buttons
-    └── Cover/             ← the system's cover graphic
-```
+| File | What it is |
+|---|---|
+| [`design-system.md`](design-system.md) | The full spec: logo rules, palette, contrast rules, typography, layout, motion, editorial labels and components |
+| [`tokens.json`](tokens.json) | Every token (colour, type, spacing, radius, shadow) with light and dark values and a usage note. The source of truth |
+| [`tokens.css`](tokens.css) | The same tokens as CSS variables, plus ready-made type classes |
+| [`assets/logo/`](assets/logo/) | Logo files: original square, cropped wordmark, transparent black, reversed white and an avatar |
+| [`components/`](components/) | On-screen and web components, each with rules (`README.md`) and a browser preview (`preview.html`) |
 
-Each component folder has a `README.md` (what it's for, what to supply, the rules) and a `preview.html` you can open in a browser.
+## Logo
 
-## Quick start
+<p>
+  <img src="assets/logo/social-report-logo-black.png" alt="Logo on light" width="240">
+</p>
 
-### On a website or web app
+A red **● LIVE** badge over **THE SOCIAL** (heavy) and **REPORT** (thin).
 
-Copy `tokens.css` into your project and load Inter:
+| File | Use it for |
+|---|---|
+| `social-report-logo-square.png` | The original master (1079×1079). Profile pictures, end cards, square posts |
+| `social-report-logo-wordmark.png` | Documents, emails, slides on white |
+| `social-report-logo-black.png` | Transparent. Over white, ice or light photos |
+| `social-report-logo-white.png` | Transparent, reversed. Over charcoal and video |
+| `social-report-avatar.png` | YouTube, Instagram and Gmail avatars (circle-safe) |
+
+- Never recolour, retype, stretch or rearrange it.
+- Leave clear space at least the height of the LIVE badge on every side.
+- Minimum width is 120px on screen.
+- **The red belongs to the logo only.** It's never a UI, chart or text colour.
+
+## Colours
+
+| Role | Name | Hex |
+|---|---|---|
+| The one accent | Signal Green `primary` | `#23CE6B` |
+| Dark ground, text on white | Charcoal `brand-dark-900` | `#272D2D` |
+| Light ground | White `canvas` | `#FFFFFF` |
+| Soft panels, text on charcoal | Ice `canvas-soft` | `#EDF5FC` |
+| Chart comparison, muted labels on dark | Mauve `wash-mauve` | `#A39BA8` |
+| Chart context, hairlines | Blue-grey `wash-blue` | `#B8C5D6` |
+| Captions, sources on white | `ink-secondary` | `#65646A` |
+| Green text and links on white | `primary-press` | `#0E542C` |
+| Logo badge only | `logo-live-red` | `#F7292E` |
+
+Charcoal and white carry the frame. Green appears **once per frame**:
+the key number, the bar that matters, the lower-third tick.
+
+Two themes: **light** for web, documents and carousels, and **dark**
+(charcoal ground) for on-screen video graphics.
+
+## Contrast: the rules that matter
+
+- **On a green fill, text is charcoal** (6.7:1). Never white (2.1:1, fails).
+- **Green text only on charcoal.** On white, use `primary-press` `#0E542C` (9.0:1).
+- **Mauve is for dark grounds.** On white it's 2.7:1: rules and large text only.
+
+The full table is in [`design-system.md`](design-system.md#3-contrast-rules-wcag-aa).
+
+## Typography
+
+**Inter** (Google Fonts) for everything; **Söhne** where licensed.
+
+| Style | Weight | Notes |
+|---|---|---|
+| Headlines, display | 300 | Thin, negative tracking (-0.6 to -4px) |
+| Names, buttons, labels | 400 | |
+| Every number | 300–400 | Tabular figures (`tnum`) always |
+
+Video sizes for 1920×1080: headline 96px, chapter 64px, big stat 160px,
+lower third 44 / 28px, source line 22px (never smaller). Keep a 96px
+title-safe margin.
+
+## CSS tokens
+
+Load Inter and `tokens.css`:
 
 ```html
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="tokens.css">
 ```
 
+Or paste the core palette into any project:
+
 ```css
+:root {
+  --tsr-green: #23CE6B;
+  --tsr-green-press: #0E542C; /* green text on white */
+  --tsr-charcoal: #272D2D;
+  --tsr-ice: #EDF5FC;
+  --tsr-mauve: #A39BA8;
+  --tsr-blue-grey: #B8C5D6;
+  --tsr-ink-secondary: #65646A;
+  --tsr-white: #FFFFFF;
+  --tsr-font: "Inter", system-ui, sans-serif;
+}
+
 body {
-  font-family: var(--font-sans);
+  font-family: var(--tsr-font);
+  font-weight: 300;
   font-feature-settings: "ss01";
-  background: var(--canvas);
-  color: var(--ink);
+  color: var(--tsr-charcoal);
+}
+
+.tsr-button {
+  background: var(--tsr-green);
+  color: var(--tsr-charcoal); /* not white: white on green fails contrast */
+  font: 400 16px/1 var(--tsr-font);
+  padding: 8px 16px;
+  border-radius: 9999px;
 }
 ```
 
-For on-screen graphics or dark pages, switch the theme on any container:
-
-```html
-<section data-theme="dark"> … </section>
-```
-
-Type styles are ready-made classes: `video-headline`, `video-chapter`, `video-hero-number`, `video-lower-name`, `video-lower-title`, `video-source`, `display-xxl` … `body-md`, `body-tabular`, `caption`.
-
-### In video editing (Premiere, DaVinci, CapCut, After Effects)
-
-Use the hex values below and the **Video (1920×1080)** type sizes. Keep text inside a 96px title-safe margin.
-
-### In Canva, Figma or with AI tools
-
-Point the tool at `tokens.json` or paste the palette below. Tell Claude or any AI tool to "use the Social Report TV design system in this repo" and have it read `docs/brand-book.md` first.
-
-## Colour
-
-| Token | Hex | Use |
-|---|---|---|
-| `primary` (Signal Green) | `#23CE6B` | The one accent: key number, highlight bar, lower-third tick, one button |
-| `brand-dark-900` (Charcoal) | `#272D2D` | Lower thirds, chapter cards, video ground, body text on white |
-| `wash-mauve` | `#A39BA8` | Comparison series in charts, muted labels on charcoal |
-| `wash-blue` | `#B8C5D6` | Context bars, hairlines, DON'T KNOW label |
-| `canvas-soft` (Ice) | `#EDF5FC` | Soft panels, text on charcoal |
-| `ink-secondary` | `#65646A` | Captions and source lines on white |
-| `primary-press` | `#0E542C` | Green text and links on white |
-| `on-primary` | `#272D2D` | Text on a green fill (never white) |
-| `logo-live-red` | `#F02D2E` | Inside the logo only |
-
-Every token, with light and dark values and a usage note, is in `tokens.json`.
-
-## Type
-
-- **Inter** (free, Google Fonts) is the working face; **Söhne** where licensed.
-- Weight **300** for headlines and display, **400** for names, buttons and labels.
-- Negative tracking on large sizes, `ss01` on everywhere, **tabular figures (`tnum`) on every number**.
-
-| Style | Size | Where |
-|---|---|---|
-| `video-hero-number` | 160px | The single big stat on screen |
-| `video-headline` | 96px | Title cards |
-| `video-chapter` | 64px | Chapter cards |
-| `video-lower-name` / `-title` | 44 / 28px | Lower thirds |
-| `video-source` | 22px | Source lines (never smaller) |
+In `tokens.css`, add `data-theme="dark"` to any container to switch it to
+the on-screen video theme.
 
 ## The five rules
 
-1. **Green once per frame.** If everything is highlighted, nothing is.
+1. **Green once per frame.**
 2. **Every number has a SOURCE line.**
 3. **Label the claim:** WHAT WE KNOW, WHAT WE THINK, WHAT WE DON'T KNOW.
-4. **Sentence case, full sentences.** No fragments, no fake urgency, no red "breaking" bars.
+4. **Full sentences, sentence case.** No fake urgency, no red "breaking" bars.
 5. **Never retype the logo.** Use the files in `assets/logo/`.
 
-## Logo
+## Using it elsewhere
 
-| File | Use |
-|---|---|
-| `assets/logo/social-report-logo-square.png` | Profile pictures, end cards (1080×1080) |
-| `assets/logo/social-report-logo-wordmark.png` | Thumbnails, corners, documents |
-
-Keep clear space at least the height of the LIVE badge on every side and a minimum width of 120px. Place it on white or ice; on charcoal, set it on a white panel. A vector master and a reversed version are on the to-do list.
-
-## Also available
-
-A browsable version of this system, with live previews, lives in Claude as the **The Social Report TV** design system, so Claude-made slides, designs and pages pick it up automatically.
+- **Video editors** (Premiere, DaVinci, CapCut, After Effects): use the hex
+  values and video type sizes above.
+- **Canva and Figma:** add the colours and Inter as a brand kit; drop in
+  the logo files.
+- **Claude or other AI tools:** point them at this repo, or paste
+  `design-system.md`, and ask them to follow The Social Report TV design
+  system. That works for episode graphics, thumbnails, carousels, decks
+  and Remotion videos.
 
 ## Contributing
 
-Change `tokens.json` first, then regenerate or edit `tokens.css` to match, and update `docs/brand-book.md` if a rule changes. Keep commit messages plain: "Add reversed logo", "Darken ink-secondary for contrast".
+Change `tokens.json` first, then update `tokens.css` to match, and
+`design-system.md` if a rule changes. Keep commit messages plain: "Add SVG
+logo", "Darken ink-secondary for contrast".
 
 ## Contact
 
 **The Social Report TV**
-contactthesocialreport@gmail.com
+[contactthesocialreport@gmail.com](mailto:contactthesocialreport@gmail.com)
 
-© The Social Report TV. All rights reserved. The logo and brand assets may not be used to represent other channels or products.
+© The Social Report TV. All rights reserved. The logo and brand assets may
+not be used to represent other channels or products.
